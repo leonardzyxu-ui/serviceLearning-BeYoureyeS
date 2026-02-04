@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge - BeYoureyeS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { slate: { 950: '#020617' } } } } }
+    </script>
+    <style>
+        body { transition: background-color 0.5s ease, color 0.5s ease; }
+        html.light body { background: radial-gradient(circle at 100% 100%, #e0f2fe 0%, #ffffff 60%); background-attachment: fixed; color: #1e293b; }
+        html.dark body { background-color: #020617; color: #f1f5f9; }
+        .text-gradient-animated { background: linear-gradient(270deg, #3b82f6, #ef4444, #3b82f6); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gradientFlow 3s linear infinite; }
+        @keyframes gradientFlow { 0% { background-position: 0% 50%; } 100% { background-position: -200% 50%; } }
+        
+        .squircle { position: relative; border-radius: 1.5rem; isolation: isolate; }
+        .interactive-card::after {
+            content: ''; position: absolute; inset: 0; z-index: 20; pointer-events: none; border-radius: inherit; padding: 4px;
+            background: linear-gradient(180deg, #ef4444, #3b82f6);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .interactive-card:hover::after { opacity: 1; animation: haloPropagate 0.6s ease-out forwards; }
+        @keyframes haloPropagate { 0% { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); } 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
+
+        .btn-glow { border-radius: 1.5rem; transition: all 0.3s ease; }
+        html.light .btn-glow:hover { box-shadow: 0 4px 25px rgba(0,0,0, 0.25); transform: translateY(-2px); }
+        html.dark .btn-glow:hover { box-shadow: 0 0 20px rgba(255,255,255, 0.4); transform: translateY(-2px); }
+
+        .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .settings-menu { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); opacity: 0; transform: scale(0.8) translateY(20px); pointer-events: none; transform-origin: bottom right; }
+        .settings-menu.active { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }
+        .settings-btn { transition: transform 0.4s ease; }
+        .settings-btn.rotate { transform: rotate(90deg); }
+        html[lang="en"] .lang-zh { display: none !important; }
+        html[lang="zh"] .lang-en { display: none !important; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <nav class="fixed w-full z-50 top-0 border-b border-white/20 dark:border-slate-800 glass bg-white/70 dark:bg-slate-950/70 transition-colors duration-500">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-black tracking-tighter text-gradient-animated">BeYoureyeS</a>
+            <div class="hidden md:flex space-x-8 font-medium text-sm tracking-wide">
+                <a href="knowledge.html" class="text-blue-500"><span class="lang-en">Knowledge</span><span class="lang-zh">盲文百科</span></a>
+                <a href="etiquette.html" class="hover:text-blue-500 transition"><span class="lang-en">Etiquette</span><span class="lang-zh">礼仪指南</span></a>
+                <a href="stories.html" class="hover:text-blue-500 transition"><span class="lang-en">Stories</span><span class="lang-zh">故事分享</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-6 pt-32 pb-20">
+        <section class="interactive-card bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-xl p-10 mb-12 squircle">
+            <h2 class="text-3xl font-bold mb-8 text-gradient-animated"><span class="lang-en">Understanding Blindness</span><span class="lang-zh">了解视力障碍</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 relative z-10">
+                <div class="flex flex-col items-center justify-center bg-gray-50 dark:bg-slate-800 squircle p-6">
+                    <img src="assets/images/stats.jpg" alt="Stats" class="max-w-xs rounded-xl shadow-md">
+                </div>
+                <div class="flex flex-col justify-center">
+                    <p class="text-xl mb-6 font-light"><span class="lang-en">Blindness isn't always total darkness. <b class="text-blue-500">85%</b> of visually impaired users have some light perception.</span><span class="lang-zh">盲并不意味着完全的黑暗。<b class="text-blue-500">85%</b> 的视障用户拥有一定的光感。</span></p>
+                    <img src="assets/images/types.png" alt="Types" class="rounded-xl shadow-sm w-full">
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="interactive-card bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-xl p-8 squircle hover:scale-[1.02] transition duration-300">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-500"><span class="lang-en">The White Cane</span><span class="lang-zh">盲杖</span></h3>
+                    <div class="h-48 flex items-center justify-center mb-6 bg-gray-50 dark:bg-slate-800 squircle">
+                        <img src="assets/images/cane.png" alt="Cane" class="h-32 object-contain">
+                    </div>
+                    <p class="opacity-80 relative z-10"><span class="lang-en">"The Eyes of the Blind." Detects obstacles 1 meter ahead.</span><span class="lang-zh">被称为“盲人的眼睛”。探测前方1米的障碍物。</span></p>
+                </div>
+                <div class="interactive-card bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-xl p-8 squircle hover:scale-[1.02] transition duration-300">
+                    <h3 class="text-2xl font-bold mb-4 text-yellow-500"><span class="lang-en">Tactile Paving</span><span class="lang-zh">盲道</span></h3>
+                    <p class="opacity-80 mt-4 relative z-10"><span class="lang-en">Invented in Japan (1960s). Yellow patterns guide the way.</span><span class="lang-zh">20世纪60年代由日本发明。黄色纹路指引方向。</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="interactive-card bg-slate-900 text-white shadow-2xl p-10 squircle relative overflow-hidden">
+            <h2 class="text-3xl font-bold mb-8 text-gradient-animated relative z-10"><span class="lang-en">The Braille System</span><span class="lang-zh">布莱叶盲文系统</span></h2>
+            <div class="flex flex-col md:flex-row gap-10 items-center relative z-10">
+                <div class="w-full md:w-1/2"><img src="assets/images/writer.png" alt="Braille Machine" class="squircle shadow-2xl border border-slate-700"></div>
+                <div class="w-full md:w-1/2">
+                    <div class="bg-white/10 backdrop-blur-sm p-6 squircle border border-white/20">
+                        <label class="block mb-2 font-bold text-blue-300"><span class="lang-en">Try it yourself:</span><span class="lang-zh">亲自尝试:</span></label>
+                        <input type="text" id="TextInput" class="w-full p-4 bg-slate-800 border-none squircle text-white focus:ring-2 focus:ring-blue-500 outline-none mb-4" placeholder="Hello...">
+                        <button onclick="translateToBraille()" class="w-full btn-glow bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 squircle transition"><span class="lang-en">Translate</span><span class="lang-zh">翻译</span></button>
+                        <div class="mt-6 text-center"><div id="BrailleOutput" class="text-4xl font-mono text-white tracking-widest min-h-[60px] flex items-center justify-center">...</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="fixed bottom-8 right-8 z-50 flex flex-col items-end">
+        <div id="settings-options" class="settings-menu flex flex-col gap-3 mb-4">
+            <button onclick="toggleTheme()" class="btn-glow squircle w-auto px-6 h-12 bg-white dark:bg-slate-800 text-sm font-bold shadow-xl flex items-center justify-center border border-slate-100 dark:border-slate-700"><span id="theme-text">Light/Dark Mode</span></button>
+            <button onclick="toggleLanguage()" class="btn-glow squircle w-auto px-6 h-12 bg-white dark:bg-slate-800 text-sm font-bold shadow-xl flex items-center justify-center border border-slate-100 dark:border-slate-700"><span id="lang-text">中文</span></button>
+        </div>
+        <button id="settings-trigger" onclick="toggleSettings()" class="btn-glow settings-btn squircle w-16 h-16 bg-blue-600 text-white shadow-2xl flex items-center justify-center text-3xl">⚙️</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('site-lang') || 'en'; const savedTheme = localStorage.getItem('site-theme') || 'light';
+            document.documentElement.setAttribute('lang', savedLang); applyTheme(savedTheme); updateLabels(savedLang);
+        });
+        function toggleSettings() { document.getElementById('settings-options').classList.toggle('active'); document.getElementById('settings-trigger').classList.toggle('rotate'); }
+        function toggleTheme() { const isDark = document.documentElement.classList.contains('dark'); applyTheme(isDark ? 'light' : 'dark'); }
+        function applyTheme(theme) {
+            if (theme === 'dark') { document.documentElement.classList.add('dark'); document.documentElement.classList.remove('light'); }
+            else { document.documentElement.classList.add('light'); document.documentElement.classList.remove('dark'); }
+            localStorage.setItem('site-theme', theme);
+        }
+        function toggleLanguage() { const current = document.documentElement.getAttribute('lang'); const newLang = current === 'en' ? 'zh' : 'en'; document.documentElement.setAttribute('lang', newLang); localStorage.setItem('site-lang', newLang); updateLabels(newLang); }
+        function updateLabels(lang) {
+            const themeBtn = document.getElementById('theme-text'); const langBtn = document.getElementById('lang-text');
+            if (lang === 'en') { themeBtn.innerText = "Light/Dark Mode"; langBtn.innerText = "中文"; }
+            else { themeBtn.innerText = "深色/浅色模式"; langBtn.innerText = "English"; }
+        }
+        const brailleMap = { 'a': '⠁', 'b': '⠃', 'c': '⠉', 'd': '⠙', 'e': '⠑', 'f': '⠋', 'g': '⠛', 'h': '⠓', 'i': '⠊', 'j': '⠚', 'k': '⠅', 'l': '⠇', 'm': '⠍', 'n': '⠝', 'o': '⠕', 'p': '⠏', 'q': '⠟', 'r': '⠗', 's': '⠎', 't': '⠞', 'u': '⠥', 'v': '⠧', 'w': '⠺', 'x': '⠭', 'y': '⠽', 'z': '⠵', '1': '⠼⠁', '2': '⠼⠃', '3': '⠼⠉', '4': '⠼⠙', '5': '⠼⠑', '6': '⠼⠋', '7': '⠼⠛', '8': '⠼⠓', '9': '⠼⠊', '0': '⠼⠚', ' ': '  ' };
+        function translateToBraille() {
+            const input = document.getElementById('TextInput').value.toLowerCase(); let output = "";
+            for (let char of input) { output += brailleMap[char] || '⠿'; }
+            document.getElementById('BrailleOutput').innerText = output;
+        }
+    </script>
+</body>
+</html>

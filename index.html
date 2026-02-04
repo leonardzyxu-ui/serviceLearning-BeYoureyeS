@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeYoureyeS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: { colors: { slate: { 950: '#020617' } }, borderRadius: { '4xl': '2.5rem' } }
+            }
+        }
+    </script>
+    <style>
+        /* 1. Atmosphere */
+        body { transition: background-color 0.5s ease, color 0.5s ease; }
+        html.light body { background: radial-gradient(circle at 100% 100%, #e0f2fe 0%, #ffffff 60%); background-attachment: fixed; color: #1e293b; }
+        html.dark body { background-color: #020617; color: #f1f5f9; }
+
+        /* 2. Gradient Text */
+        .text-gradient-animated {
+            background: linear-gradient(270deg, #3b82f6, #ef4444, #3b82f6);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientFlow 3s linear infinite;
+        }
+        @keyframes gradientFlow { 0% { background-position: 0% 50%; } 100% { background-position: -200% 50%; } }
+
+        /* 3. The Squircle (Shape Only) */
+        .squircle { position: relative; border-radius: 1.5rem; isolation: isolate; }
+
+        /* 4. THE INTERACTIVE HALO (Red-Blue) - For Cards Only */
+        /* We use ::after to sit ON TOP of images so it's never hidden */
+        .interactive-card::after {
+            content: '';
+            position: absolute;
+            inset: 0; /* Flush with edge */
+            z-index: 20; /* High z-index to overlay content */
+            pointer-events: none; /* Let clicks pass through */
+            border-radius: inherit; /* Follow squircle shape */
+            padding: 4px; /* Thickness of the halo border */
+            
+            /* Red-to-Blue Gradient */
+            background: linear-gradient(180deg, #ef4444, #3b82f6);
+            
+            /* Masking magic to make the center hollow */
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            
+            opacity: 0; /* Hidden by default */
+            transition: opacity 0.3s ease; /* Smooth vanish on exit */
+        }
+        
+        /* Trigger Animation on Hover */
+        .interactive-card:hover::after {
+            opacity: 1;
+            animation: haloPropagate 0.6s ease-out forwards;
+        }
+
+        @keyframes haloPropagate {
+            0% { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); } /* Start Top */
+            100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } /* Fill Down */
+        }
+
+        /* 5. THE BUTTON GLOW (White/Black) - For Buttons Only */
+        .btn-glow {
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        /* Light Mode: Black Halo */
+        html.light .btn-glow:hover {
+            box-shadow: 0 4px 25px rgba(0,0,0, 0.25);
+            transform: translateY(-2px);
+        }
+        /* Dark Mode: White Halo */
+        html.dark .btn-glow:hover {
+            box-shadow: 0 0 20px rgba(255,255,255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* 6. UI Utils */
+        .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .settings-menu {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0; transform: scale(0.8) translateY(20px); pointer-events: none; transform-origin: bottom right;
+        }
+        .settings-menu.active { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }
+        .settings-btn { transition: transform 0.4s ease; }
+        .settings-btn.rotate { transform: rotate(90deg); }
+        
+        html[lang="en"] .lang-zh { display: none !important; }
+        html[lang="zh"] .lang-en { display: none !important; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <nav class="fixed w-full z-50 top-0 border-b border-white/20 dark:border-slate-800 glass bg-white/70 dark:bg-slate-950/70 transition-colors duration-500">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-black tracking-tighter text-gradient-animated">BeYoureyeS</a>
+            <div class="hidden md:flex space-x-8 font-medium text-sm tracking-wide">
+                <a href="knowledge.html" class="hover:text-blue-500 transition"><span class="lang-en">Knowledge</span><span class="lang-zh">盲文百科</span></a>
+                <a href="etiquette.html" class="hover:text-blue-500 transition"><span class="lang-en">Etiquette</span><span class="lang-zh">礼仪指南</span></a>
+                <a href="stories.html" class="hover:text-blue-500 transition"><span class="lang-en">Stories</span><span class="lang-zh">故事分享</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-20 px-6">
+        <div class="container mx-auto text-center max-w-4xl">
+            <h1 class="text-6xl md:text-7xl font-extrabold mb-8 tracking-tight leading-tight">
+                <span class="block text-gradient-animated pb-2">Bridging Worlds.</span>
+                <span class="block text-3xl md:text-4xl text-slate-800 dark:text-slate-200 mt-2 font-semibold">
+                    <span class="lang-en">The Sighted & The Unseen</span>
+                    <span class="lang-zh">连接视界与黑暗</span>
+                </span>
+            </h1>
+            <div class="mt-12">
+                <a href="knowledge.html" class="squircle btn-glow bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-12 inline-block text-lg">
+                    <span class="lang-en">Start Learning</span><span class="lang-zh">开始了解</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <section class="container mx-auto px-6 pb-32">
+        <div class="interactive-card bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-2xl squircle overflow-hidden transition-colors duration-500">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="w-full md:w-1/2 h-96 relative">
+                    <img src="assets/images/road.png" alt="Blind Road" class="absolute inset-0 w-full h-full object-cover">
+                </div>
+                <div class="w-full md:w-1/2 p-12 bg-white dark:bg-slate-900 z-10 relative">
+                    <h2 class="text-3xl font-bold mb-6 text-gradient-animated inline-block">
+                        <span class="lang-en">Why BeYoureyeS?</span>
+                        <span class="lang-zh">为什么建立 BeYoureyeS?</span>
+                    </h2>
+                    <p class="text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                        <span class="lang-en">Blindness is not just about losing sight; it's about navigating a world built for the sighted. We believe that true sophistication lies in empathy.</span>
+                        <span class="lang-zh">失明不仅仅是失去视力，更是在一个为明眼人构建的世界中探索前行。我们相信，真正的成熟在于共情。</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="fixed bottom-8 right-8 z-50 flex flex-col items-end">
+        <div id="settings-options" class="settings-menu flex flex-col gap-3 mb-4">
+            <button onclick="toggleTheme()" class="btn-glow squircle w-auto px-6 h-12 bg-white dark:bg-slate-800 text-sm font-bold shadow-xl flex items-center justify-center border border-slate-100 dark:border-slate-700">
+                <span id="theme-text">Light/Dark Mode</span>
+            </button>
+            <button onclick="toggleLanguage()" class="btn-glow squircle w-auto px-6 h-12 bg-white dark:bg-slate-800 text-sm font-bold shadow-xl flex items-center justify-center border border-slate-100 dark:border-slate-700">
+                <span id="lang-text">中文</span>
+            </button>
+        </div>
+        <button id="settings-trigger" onclick="toggleSettings()" class="settings-btn squircle btn-glow w-16 h-16 bg-blue-600 text-white shadow-2xl flex items-center justify-center text-3xl">⚙️</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('site-lang') || 'en';
+            const savedTheme = localStorage.getItem('site-theme') || 'light';
+            
+            document.documentElement.setAttribute('lang', savedLang);
+            applyTheme(savedTheme);
+            updateLabels(savedLang);
+        });
+
+        function toggleSettings() { 
+            document.getElementById('settings-options').classList.toggle('active'); 
+            document.getElementById('settings-trigger').classList.toggle('rotate'); 
+        }
+
+        function toggleTheme() { 
+            const isDark = document.documentElement.classList.contains('dark'); 
+            applyTheme(isDark ? 'light' : 'dark'); 
+        }
+
+        function applyTheme(theme) {
+            if (theme === 'dark') { 
+                document.documentElement.classList.add('dark'); 
+                document.documentElement.classList.remove('light'); 
+            } else { 
+                document.documentElement.classList.add('light'); 
+                document.documentElement.classList.remove('dark'); 
+            }
+            localStorage.setItem('site-theme', theme);
+        }
+
+        function toggleLanguage() {
+            const current = document.documentElement.getAttribute('lang'); 
+            const newLang = current === 'en' ? 'zh' : 'en'; 
+            document.documentElement.setAttribute('lang', newLang); 
+            localStorage.setItem('site-lang', newLang); 
+            updateLabels(newLang);
+        }
+
+        function updateLabels(lang) {
+            const themeBtn = document.getElementById('theme-text');
+            const langBtn = document.getElementById('lang-text');
+
+            if (lang === 'en') {
+                themeBtn.innerText = "Light/Dark Mode";
+                langBtn.innerText = "中文";
+            } else {
+                themeBtn.innerText = "深色/浅色模式";
+                langBtn.innerText = "English";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etiquette - BeYoureyeS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { slate: { 950: '#020617' } } } } }
+    </script>
+    <style>
+        body { transition: background-color 0.5s ease, color 0.5s ease; }
+        html.light body { background: radial-gradient(circle at 100% 100%, #e0f2fe 0%, #ffffff 60%); background-attachment: fixed; color: #1e293b; }
+        html.dark body { background-color: #020617; color: #f1f5f9; }
+        .text-gradient-animated { background: linear-gradient(270deg, #3b82f6, #ef4444, #3b82f6); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gradientFlow 3s linear infinite; }
+        @keyframes gradientFlow { 0% { background-position: 0% 50%; } 100% { background-position: -200% 50%; } }
+        
+        .squircle { position: relative; border-radius: 1.5rem; isolation: isolate; }
+        .interactive-card::after {
+            content: ''; position: absolute; inset: 0; z-index: 20; pointer-events: none; border-radius: inherit; padding: 4px;
+            background: linear-gradient(180deg, #ef4444, #3b82f6);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .interactive-card:hover::after { opacity: 1; animation: haloPropagate 0.6s ease-out forwards; }
+        @keyframes haloPropagate { 0% { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); } 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
+
+        .btn-glow { border-radius: 1.5rem; transition: all 0.3s ease; }
+        html.light .btn-glow:hover { box-shadow: 0 4px 25px rgba(0,0,0, 0.25); transform: translateY(-2px); }
+        html.dark .btn-glow:hover { box-shadow: 0 0 20px rgba(255,255,255, 0.4); transform: translateY(-2px); }
+
+        .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .settings-menu { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); opacity: 0; transform: scale(0.8) translateY(20px); pointer-events: none; transform-origin: bottom right; }
+        .settings-menu.active { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }
+        .settings-btn { transition: transform 0.4s ease; }
+        .settings-btn.rotate { transform: rotate(90deg); }
+        html[lang="en"] .lang-zh { display: none !important; }
+        html[lang="zh"] .lang-en { display: none !important; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <nav class="fixed w-full z-50 top-0 border-b border-white/20 dark:border-slate-800 glass bg-white/70 dark:bg-slate-950/70 transition-colors duration-500">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-black tracking-tighter text-gradient-animated">BeYoureyeS</a>
+            <div class="hidden md:flex space-x-8 font-medium text-sm tracking-wide">
+                <a href="knowledge.html" class="hover:text-blue-500 transition"><span class="lang-en">Knowledge</span><span class="lang-zh">盲文百科</span></a>
+                <a href="etiquette.html" class="text-blue-500"><span class="lang-en">Etiquette</span><span class="lang-zh">礼仪指南</span></a>
+                <a href="stories.html" class="hover:text-blue-500 transition"><span class="lang-en">Stories</span><span class="lang-zh">故事分享</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-6 pt-32 pb-20">
+        <div class="interactive-card mb-12 squircle overflow-hidden shadow-2xl h-80 relative group">
+            <img src="assets/images/banner.jpg" alt="Helping" class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-10">
+                 <h1 class="text-5xl font-bold text-white drop-shadow-lg text-gradient-animated"><span class="lang-en">How to Help</span><span class="lang-zh">如何提供帮助</span></h1>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+            <div class="interactive-card bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-xl p-6 squircle hover:-translate-y-2 transition duration-300">
+                <div class="h-48 mb-6 squircle overflow-hidden"><img src="assets/images/greet.png" alt="Chatting" class="w-full h-full object-cover"></div>
+                <h3 class="text-xl font-bold mb-3 text-blue-500"><span class="lang-en">1. Identification</span><span class="lang-zh">1. 明确身份</span></h3>
+                <p class="opacity-80 relative z-10"><span class="lang-en">"Hi, I'm XX, I'm on your left." Don't startle them.</span><span class="lang-zh">主动开口表明身份和来意。“你好，我是XX，我在你左边。”</span></p>
+            </div>
+            <div class="interactive-card bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-xl p-6 squircle hover:-translate-y-2 transition duration-300">
+                <div class="h-48 mb-6 squircle overflow-hidden"><img src="assets/images/guide.png" alt="Guiding" class="w-full h-full object-cover object-top"></div>
+                <h3 class="text-xl font-bold mb-3 text-blue-500"><span class="lang-en">2. Guiding</span><span class="lang-zh">2. 引导同行</span></h3>
+                <p class="opacity-80 relative z-10"><span class="lang-en">Let them hold your elbow. Walk half a step ahead.</span><span class="lang-zh">让对方握住你的胳膊肘。你走在左/右前方半步。</span></p>
+            </div>
+            <div class="interactive-card bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-xl p-6 squircle hover:-translate-y-2 transition duration-300">
+                <div class="h-48 mb-6 bg-gray-100 dark:bg-slate-800 squircle flex items-center justify-center text-5xl grayscale opacity-50">🍽️</div>
+                <h3 class="text-xl font-bold mb-3 text-blue-500"><span class="lang-en">3. Dining</span><span class="lang-zh">3. 用餐协助</span></h3>
+                <p class="opacity-80 relative z-10"><span class="lang-en">Use the clock face method. "Rice at 6 o'clock."</span><span class="lang-zh">告知菜品位置，如“青菜在右侧，米饭在中间”。</span></p>
+            </div>
+        </div>
+
+        <section class="interactive-card squircle bg-gradient-to-br from-blue-50 to-white dark:from-slate-800 dark:to-slate-900 shadow-2xl p-10 border border-blue-100 dark:border-slate-700">
+            <h2 class="text-3xl font-bold text-center mb-10 text-gradient-animated"><span class="lang-en">Test Your Knowledge</span><span class="lang-zh">知识小测验</span></h2>
+            <div id="quiz-container" class="max-w-3xl mx-auto relative z-10"></div>
+        </section>
+    </div>
+
+    <div class="fixed bottom-8 right-8 z-50 flex flex-col items-end">
+        <div id="settings-options" class="settings-menu flex flex-col gap-3 mb-4">
+            <button onclick="toggleTheme()" class="btn-glow squircle w-auto px-6 h-12 bg-white dark:bg-slate-800 text-sm font-bold shadow-xl flex items-center justify-center border border-slate-100 dark:border-slate-700"><span id="theme-text">Light/Dark Mode</span></button>
+            <button onclick="toggleLanguage()" class="btn-glow squircle w-auto px-6 h-12 bg-white dark:bg-slate-800 text-sm font-bold shadow-xl flex items-center justify-center border border-slate-100 dark:border-slate-700"><span id="lang-text">中文</span></button>
+        </div>
+        <button id="settings-trigger" onclick="toggleSettings()" class="btn-glow settings-btn squircle w-16 h-16 bg-blue-600 text-white shadow-2xl flex items-center justify-center text-3xl">⚙️</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('site-lang') || 'en'; const savedTheme = localStorage.getItem('site-theme') || 'light';
+            document.documentElement.setAttribute('lang', savedLang); applyTheme(savedTheme); updateLabels(savedLang); renderQuiz();
+        });
+        function toggleSettings() { document.getElementById('settings-options').classList.toggle('active'); document.getElementById('settings-trigger').classList.toggle('rotate'); }
+        function toggleTheme() { const isDark = document.documentElement.classList.contains('dark'); applyTheme(isDark ? 'light' : 'dark'); }
+        function applyTheme(theme) {
+            if (theme === 'dark') { document.documentElement.classList.add('dark'); document.documentElement.classList.remove('light'); }
+            else { document.documentElement.classList.add('light'); document.documentElement.classList.remove('dark'); }
+            localStorage.setItem('site-theme', theme);
+        }
+        function toggleLanguage() { const current = document.documentElement.getAttribute('lang'); const newLang = current === 'en' ? 'zh' : 'en'; document.documentElement.setAttribute('lang', newLang); localStorage.setItem('site-lang', newLang); updateLabels(newLang); }
+        function updateLabels(lang) {
+            const themeBtn = document.getElementById('theme-text'); const langBtn = document.getElementById('lang-text');
+            if (lang === 'en') { themeBtn.innerText = "Light/Dark Mode"; langBtn.innerText = "中文"; }
+            else { themeBtn.innerText = "深色/浅色模式"; langBtn.innerText = "English"; }
+        }
+
+        const quizQuestions = [
+            { id: 1, question_en: "Which of the following is a KEY requirement for a usable blind road?", question_zh: "以下哪一种是盲道可以正常使用的关键要求？", options_en: ["Use expensive materials", "Park shared bikes on it", "It must be continuous", "Place a Braille sign at the end"], options_zh: ["选用昂贵材料", "共享单车停在盲道上", "盲道需连续无中断", "盲道终点应搭配盲文标识牌"], correctIndex: 2 },
+            { id: 2, question_en: "Which action contributes LEAST to maintaining blind roads?", question_zh: "以下哪一个选项对维护盲道的贡献最小？", options_en: ["Strict law enforcement", "Build new ones but ignore old/broken ones", "Public awareness campaigns", "Regular inspections"], options_zh: ["加大执法力度", "仅投入资金新建，对老旧盲道不做检修", "开展“爱护盲道”公益宣传", "安排专人定期巡检"], correctIndex: 1 },
+            { id: 3, question_en: "How should you help a blind person cross the street?", question_zh: "该如何扶盲人过马路？", options_en: ["Pull their cane", "Let them hold your elbow and walk slowly", "Grab their hand and run"], options_zh: ["拉着盲杖", "搀扶胳膊，慢慢地过", "搀扶手，尽量快过"], correctIndex: 1 },
+            { id: 4, question_en: "What should you do when leaving a visually impaired person?", question_zh: "当你要离开一位视障人士时，应该：", options_en: ["Leave quietly", "Verbally inform them you are leaving", "Pat their shoulder"], options_zh: ["悄悄离开", "口头告知对方你要离开", "拍拍对方肩膀即可"], correctIndex: 1 },
+            { id: 5, question_en: "How do you initiate a handshake with a blind person?", question_zh: "与视障人士握手时，应注意：", options_en: ["Touch their hand gently so they know you are reaching out", "Wait for them to reach out first", "Grip very tightly"], options_zh: ["主动伸手并触碰对方手背，让对方容易触及", "等待对方先伸手", "握手时用力一些"], correctIndex: 0 }
+        ];
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container'); container.innerHTML = ''; 
+            quizQuestions.forEach((q, index) => {
+                const qDiv = document.createElement('div'); qDiv.className = "interactive-card bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-8 mb-6 squircle shadow-md";
+                qDiv.innerHTML = `<h3 class="text-xl font-bold mb-6 dark:text-white"><span class="lang-en">Q${q.id}: ${q.question_en}</span><span class="lang-zh">问题 ${q.id}: ${q.question_zh}</span></h3><div id="options-${index}" class="space-y-3"></div><div id="feedback-${index}" class="mt-4 font-bold text-lg hidden"></div>`;
+                const optionsContainer = qDiv.querySelector(`#options-${index}`);
+                q.options_en.forEach((optEn, i) => {
+                    const btn = document.createElement('button');
+                    // Quiz buttons just get btn-glow, not the interactive card halo
+                    btn.className = "btn-glow w-full text-left p-4 border border-gray-200 dark:border-slate-700 rounded-xl hover:bg-blue-50 dark:hover:bg-slate-800 dark:text-gray-300 transition-colors flex flex-col squircle";
+                    btn.innerHTML = `<span class="lang-en font-medium">${optEn}</span><span class="lang-zh text-sm opacity-70">${q.options_zh[i]}</span>`;
+                    btn.onclick = () => checkAnswer(index, i, q.correctIndex, btn);
+                    optionsContainer.appendChild(btn);
+                });
+                container.appendChild(qDiv);
+            });
+        }
+        function checkAnswer(qIndex, userChoice, correctIndex, btnElement) {
+            const feedbackEl = document.getElementById(`feedback-${qIndex}`); const parent = document.getElementById(`options-${qIndex}`);
+            const allBtns = parent.querySelectorAll('button'); allBtns.forEach(b => b.disabled = true);
+            if (userChoice === correctIndex) {
+                btnElement.classList.add('bg-blue-100', 'border-blue-500', 'dark:bg-blue-900', 'dark:border-blue-500'); feedbackEl.innerHTML = '<span class="text-blue-600 dark:text-blue-400">Correct / 回答正确</span>';
+            } else {
+                btnElement.classList.add('bg-red-100', 'border-red-500', 'dark:bg-red-900', 'dark:border-red-500'); allBtns[correctIndex].classList.add('bg-blue-100', 'border-blue-500', 'dark:bg-blue-900'); feedbackEl.innerHTML = '<span class="text-red-600 dark:text-red-400">Incorrect / 回答错误</span>';
+            }
+            feedbackEl.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
