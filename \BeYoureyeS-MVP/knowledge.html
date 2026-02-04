@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge - BeYoureyeS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        html[lang="en"] .lang-zh { display: none !important; }
+        html[lang="zh"] .lang-en { display: none !important; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between">
+                <div class="flex space-x-7">
+                    <a href="index.html" class="flex items-center py-4 px-2">
+                        <span class="font-bold text-gray-500 text-lg">BeYoureyeS</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <a href="knowledge.html" class="py-2 px-2 text-blue-500 font-semibold"><span class="lang-en">Knowledge</span><span class="lang-zh">盲文百科</span></a>
+                    <a href="etiquette.html" class="py-2 px-2 text-gray-500 hover:text-blue-500"><span class="lang-en">Etiquette</span><span class="lang-zh">礼仪指南</span></a>
+                    <a href="stories.html" class="py-2 px-2 text-gray-500 hover:text-blue-500"><span class="lang-en">Stories</span><span class="lang-zh">故事分享</span></a>
+                    <button onclick="toggleLanguage()" class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600 transition">
+                        <span class="lang-en">中文</span><span class="lang-zh">English</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-6 py-10">
+
+        <section class="mb-12 bg-white rounded-lg shadow p-8">
+            <h2 class="text-3xl font-bold mb-4 border-b pb-2">
+                <span class="lang-en">Understanding Blindness</span>
+                <span class="lang-zh">了解视力障碍</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+                <div class="flex flex-col items-center">
+                    <img src="assets/images/stats.jpg" alt="Distribution" class="rounded shadow-sm w-full max-w-sm mb-2">
+                </div>
+                <div class="flex flex-col items-center justify-center">
+                    <img src="assets/images/types.png" alt="Types" class="rounded shadow-sm w-full max-w-sm">
+                </div>
+            </div>
+            <p class="mb-4 text-lg">
+                <span class="lang-en">Blindness isn't always total darkness. 85% of visually impaired internet users are "Level 1 Blind".</span>
+                <span class="lang-zh">盲并不意味着完全的黑暗。85%的视障互联网用户属于“一级视力残疾”。</span>
+            </p>
+        </section>
+
+        <section class="mb-12 bg-white rounded-lg shadow p-8">
+            <h2 class="text-3xl font-bold mb-4 border-b pb-2">
+                <span class="lang-en">Tools of Independence</span>
+                <span class="lang-zh">独立的工具</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h3 class="text-xl font-bold mb-2 text-blue-600">
+                        <span class="lang-en">The White Cane</span>
+                        <span class="lang-zh">盲杖</span>
+                    </h3>
+                    <div class="h-48 flex items-center justify-center mb-4 bg-white rounded border">
+                        <img src="assets/images/cane.png" alt="White Cane" class="max-h-full object-contain">
+                    </div>
+                    <p class="text-gray-600">
+                        <span class="lang-en">Known as "The Eyes of the Blind," it detects obstacles 1-2 meters ahead.</span>
+                        <span class="lang-zh">被称为“盲人的眼睛”，它可以探测前方1-2米的障碍物。</span>
+                    </p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h3 class="text-xl font-bold mb-2 text-yellow-600">
+                        <span class="lang-en">Tactile Paving (Blind Roads)</span>
+                        <span class="lang-zh">盲道</span>
+                    </h3>
+                    <p class="text-gray-600 mt-4">
+                        <span class="lang-en">Invented in Japan in the 1960s. They must be continuous to be effective. The yellow raised patterns guide the way.</span>
+                        <span class="lang-zh">20世纪60年代由日本发明。盲道必须连续无中断才能有效。黄色的凸起纹路指引方向。</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12 bg-blue-50 rounded-lg shadow p-8 border border-blue-100">
+            <h2 class="text-3xl font-bold mb-4 text-center">
+                <span class="lang-en">The Braille System</span>
+                <span class="lang-zh">布莱叶盲文系统</span>
+            </h2>
+            <div class="flex justify-center mb-6">
+                <img src="assets/images/writer.png" alt="Braille Machine" class="rounded shadow-lg w-full max-w-lg">
+            </div>
+
+            <div class="max-w-xl mx-auto bg-white p-6 rounded-xl shadow-lg">
+                <label class="block mb-2 font-bold text-gray-700">
+                    <span class="lang-en">Try it yourself (Enter English Text/Numbers):</span>
+                    <span class="lang-zh">亲自尝试 (输入英文或数字):</span>
+                </label>
+                <input type="text" id="TextInput" class="w-full p-3 border rounded mb-4 focus:ring-2 focus:ring-blue-400 outline-none" placeholder="Hello World 123">
+                <button onclick="translateToBraille()" class="w-full bg-blue-600 text-white font-bold py-3 rounded hover:bg-blue-700 transition">
+                    <span class="lang-en">Translate to Braille</span>
+                    <span class="lang-zh">翻译成盲文</span>
+                </button>
+                <div class="mt-6 text-center">
+                    <p class="text-gray-500 text-sm mb-2">Output / 结果:</p>
+                    <div id="BrailleOutput" class="text-4xl font-mono text-gray-800 tracking-widest min-h-[60px] flex items-center justify-center bg-gray-100 rounded">...</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('site-lang') || 'en';
+            document.documentElement.setAttribute('lang', savedLang);
+        });
+
+        function toggleLanguage() {
+            const currentLang = document.documentElement.getAttribute('lang');
+            const newLang = currentLang === 'en' ? 'zh' : 'en';
+            document.documentElement.setAttribute('lang', newLang);
+            localStorage.setItem('site-lang', newLang);
+        }
+
+        const brailleMap = {
+            'a': '⠁', 'b': '⠃', 'c': '⠉', 'd': '⠙', 'e': '⠑', 'f': '⠋', 'g': '⠛', 'h': '⠓', 'i': '⠊', 'j': '⠚',
+            'k': '⠅', 'l': '⠇', 'm': '⠍', 'n': '⠝', 'o': '⠕', 'p': '⠏', 'q': '⠟', 'r': '⠗', 's': '⠎', 't': '⠞',
+            'u': '⠥', 'v': '⠧', 'w': '⠺', 'x': '⠭', 'y': '⠽', 'z': '⠵',
+            '1': '⠼⠁', '2': '⠼⠃', '3': '⠼⠉', '4': '⠼⠙', '5': '⠼⠑',
+            '6': '⠼⠋', '7': '⠼⠛', '8': '⠼⠓', '9': '⠼⠊', '0': '⠼⠚',
+            ' ': '  '
+        };
+
+        function translateToBraille() {
+            const input = document.getElementById('TextInput').value.toLowerCase();
+            let output = "";
+            for (let char of input) {
+                output += brailleMap[char] || '⠿';
+            }
+            document.getElementById('BrailleOutput').innerText = output;
+        }
+    </script>
+</body>
+</html>

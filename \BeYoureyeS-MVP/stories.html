@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stories - BeYoureyeS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        html[lang="en"] .lang-zh { display: none !important; }
+        html[lang="zh"] .lang-en { display: none !important; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between">
+                <div class="flex space-x-7">
+                    <a href="index.html" class="flex items-center py-4 px-2">
+                        <span class="font-bold text-gray-500 text-lg">BeYoureyeS</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <a href="knowledge.html" class="py-2 px-2 text-gray-500 hover:text-blue-500"><span class="lang-en">Knowledge</span><span class="lang-zh">盲文百科</span></a>
+                    <a href="etiquette.html" class="py-2 px-2 text-gray-500 hover:text-blue-500"><span class="lang-en">Etiquette</span><span class="lang-zh">礼仪指南</span></a>
+                    <a href="stories.html" class="py-2 px-2 text-blue-500 font-semibold"><span class="lang-en">Stories</span><span class="lang-zh">故事分享</span></a>
+                    <button onclick="toggleLanguage()" class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600 transition">
+                        <span class="lang-en">中文</span><span class="lang-zh">English</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-6 py-10">
+
+        <article class="bg-white rounded-lg shadow-lg overflow-hidden mb-10">
+            <div class="p-8">
+                <div class="uppercase tracking-wide text-sm text-blue-500 font-semibold mb-2">
+                    <span class="lang-en">Student Reflection</span><span class="lang-zh">学生感言</span>
+                </div>
+                <h2 class="text-2xl font-bold mb-4">
+                    <span class="lang-en">Walking in the Dark</span>
+                    <span class="lang-zh">在黑暗中行走</span>
+                </h2>
+                <p class="text-gray-600 italic mb-4">
+                    <span class="lang-en">"When I put on the blindfold, I was scared of every bump. I lost my sense of direction."</span>
+                    <span class="lang-zh">“我在带上眼罩的时候，有一个坑坑洼洼都很害怕，方向感都没有了。”</span>
+                </p>
+                <div class="prose max-w-none text-gray-700">
+                    <p class="mb-2">
+                        <span class="lang-en">
+                            Through the BeYoureyeS activity, I guided a visually impaired partner named Xiao Bin to a mineral exhibition. 
+                            When I described a patterned brick wall nearby, he was delighted—he had been there for a year but never knew it existed. 
+                            I realized we should describe the visual world more often to share its colors.
+                        </span>
+                        <span class="lang-zh">
+                            通过 BeYoureyeS 活动，我带领视障伙伴小斌参观了矿石展览。
+                            当我向他描述附近一面有图案的砖墙时，他很高兴——他来这里一年多了，却不知道这面墙的存在。
+                            我意识到我们应该多向视障人士描述视觉世界，让他们也能体验世界的多彩。
+                        </span>
+                    </p>
+                </div>
+                <div class="mt-4 font-bold text-right">- Evelyn</div>
+            </div>
+        </article>
+
+        <article class="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div class="p-8">
+                <div class="uppercase tracking-wide text-sm text-red-500 font-semibold mb-2">
+                    <span class="lang-en">Daily Challenges</span><span class="lang-zh">日常挑战</span>
+                </div>
+                <h2 class="text-2xl font-bold mb-4">
+                    <span class="lang-en">Obstacles in the City</span>
+                    <span class="lang-zh">城市中的障碍</span>
+                </h2>
+                <ul class="list-disc pl-6 space-y-3 text-gray-700">
+                    <li>
+                        <span class="lang-en">Blind roads are often blocked by bicycles or trees.</span>
+                        <span class="lang-zh">盲道经常被自行车或树木阻断。</span>
+                    </li>
+                    <li>
+                        <span class="lang-en">Low-hanging branches cannot be detected by a cane.</span>
+                        <span class="lang-zh">低垂的树枝无法被盲杖探测到。</span>
+                    </li>
+                    <li>
+                        <span class="lang-en">Public transport announcements are sometimes unclear.</span>
+                        <span class="lang-zh">交通工具的报播有时难以听清。</span>
+                    </li>
+                </ul>
+                <div class="mt-4 font-bold text-right">- Mason</div>
+            </div>
+        </article>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('site-lang') || 'en';
+            document.documentElement.setAttribute('lang', savedLang);
+        });
+
+        function toggleLanguage() {
+            const currentLang = document.documentElement.getAttribute('lang');
+            const newLang = currentLang === 'en' ? 'zh' : 'en';
+            document.documentElement.setAttribute('lang', newLang);
+            localStorage.setItem('site-lang', newLang);
+        }
+    </script>
+</body>
+</html>
